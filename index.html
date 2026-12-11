@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3F2EF">
+<title>Ekstra - Mesai Takibi | Adal Studio</title>
+<meta name="description" content="Ekstra ile fazla mesaini saniyeler içinde kaydet, tahmini mesai kazancını gör. Hesap gerekmez, kayıtların cihazında şifreli kalır. Adal Studio.">
+<link rel="canonical" href="https://uzeyircan.github.io/">
+<link rel="icon" href="assets/ekstra-icon-256.png">
+<link rel="apple-touch-icon" href="assets/ekstra-icon-256.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ekstra - Mesai Takibi">
+<meta property="og:description" content="Fazla mesaini saniyeler içinde kaydet, tahmini kazancını gör. Hesap gerekmez.">
+<meta property="og:url" content="https://uzeyircan.github.io/">
+<meta property="og:image" content="https://uzeyircan.github.io/assets/ekstra-icon-256.png">
+<style>
+:root{
+  --bg:#F3F2EF;--card:#FFFFFF;--ink:#111111;--text:#1F1F1F;--muted:#6B6B6B;
+  --line:#E4E1DA;--chip:#EBE8E1;--orange:#FF8A2B;--green:#22B573;--navy:#1C2433;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color:var(--text);background:var(--bg);font-synthesis:none;-webkit-text-size-adjust:100%
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border-radius:10px;z-index:10}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(243,242,239,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em;margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:9px}
+.top nav{display:flex;gap:4px}
+.top nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;color:var(--muted)}
+.top nav a:hover{background:var(--chip);color:var(--ink)}
+@media (max-width:640px){.top nav a.opt{display:none}}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:600;color:var(--muted)}
+.eyebrow img{width:24px;height:24px;border-radius:7px}
+h1{font-size:clamp(38px,6.4vw,66px);line-height:1.02;letter-spacing:-.035em;color:var(--ink);margin:20px 0 16px;font-weight:800}
+h1 .acc{background:linear-gradient(90deg,var(--orange),#FFB15C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2.2vw,20px);color:#3C3C3C;max-width:34ch;margin:0 0 28px}
+.stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stores .badge img{height:54px;width:auto}
+.soon{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 18px;border-radius:12px;border:1.5px dashed #BDB8AE;color:var(--muted);font-weight:600;font-size:15px;background:transparent}
+.soon svg{width:22px;height:22px;flex:none}
+.soon b{color:var(--ink);font-weight:700}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.phones{position:relative;height:560px}
+.phone{position:absolute;width:250px;border-radius:34px;background:#0E0E0E;padding:8px;box-shadow:0 30px 60px -20px rgba(17,17,17,.35),0 8px 20px rgba(17,17,17,.08)}
+.phone img{border-radius:27px;width:100%;height:auto}
+.phone.p1{left:6%;top:0;transform:rotate(-4deg);z-index:2}
+.phone.p2{right:4%;top:60px;transform:rotate(5deg)}
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr;padding-top:36px;gap:28px}
+  .phones{height:auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;margin:0 -20px;padding-left:20px}
+  .phone{position:static;transform:none!important;width:210px;flex:none;scroll-snap-align:start}
+}
+
+/* Sections */
+section{padding:44px 0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.025em;color:var(--ink);margin:0 0 24px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:880px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px}
+.card h3{font-size:18px;margin:14px 0 6px;color:var(--ink);letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.ic{width:44px;height:44px;border-radius:14px;background:var(--chip);display:grid;place-items:center}
+.ic svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Dark band */
+.band{background:var(--ink);color:#EDEDED;border-radius:32px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.band h2{color:#fff}
+.band p{color:#BDBDBD;margin:0 0 12px}
+.band ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.band li{display:flex;gap:12px;align-items:flex-start;background:#1B1B1B;border:1px solid #2A2A2A;border-radius:18px;padding:14px 16px;color:#E6E6E6}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:8px}
+@media (max-width:880px){.band{grid-template-columns:1fr}}
+
+/* Plans */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.plans{grid-template-columns:1fr}}
+.plan .pill{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;padding:5px 12px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.plan.pro .pill{background:var(--ink);color:#fff}
+.plan ul{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+.plan li{margin:6px 0}
+
+/* Support + legal */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+.links{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.links a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-weight:600;padding:12px 16px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.links a:hover{background:var(--chip)}
+.links a::after{content:"›";font-size:20px;color:var(--muted)}
+.mail{display:inline-flex;margin-top:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px}
+.mail:hover{background:#2B2B2B}
+
+footer{padding:36px 0 48px;color:var(--muted);font-size:13px}
+footer .wrap{border-top:1px solid var(--line);padding-top:24px}
+footer p{margin:6px 0}
+a:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/ekstra-icon-256.png" alt="" width="34" height="34">Ekstra</a>
+    <nav aria-label="Sayfa içi">
+      <a class="opt" href="#ozellikler">Özellikler</a>
+      <a class="opt" href="#planlar">Planlar</a>
+      <a href="#destek">Destek</a>
+      <a href="#in-english" lang="en" hreflang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="icerik">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow"><img src="assets/ekstra-icon-256.png" alt="" width="24" height="24">Adal Studio · Mesai takibi</span>
+      <h1>Fazla mesain,<br><span class="acc">kuruşu kuruşuna.</span></h1>
+      <p class="lead">Ekstra ile mesaini saniyeler içinde kaydet, saatlik ücretine göre tahmini kazancını anında gör. Hesap yok, karmaşa yok.</p>
+      <div class="stores">
+        <a class="badge" href="https://apps.apple.com/tr/app/ekstra-mesai-takibi/id6842140450"><img src="assets/app-store-tr.svg" alt="App Store'dan İndirin" width="160" height="54"></a>
+        <span class="soon" role="note" aria-label="Google Play: yakında">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#9A958B" d="M4.6 2.3 13.8 12l-9.2 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Zm10.6 8.3L6.6 1.6l10.9 6.3-2.3 2.7Zm0 2.8 2.3 2.7-10.9 6.3 8.6-9Zm3.6-4.7 2.5 1.4c.9.5.9 1.4 0 1.9l-2.5 1.4-2.6-2.8 2.6-1.9Z"/></svg>
+          <span>Google Play · <b>Yakında</b></span>
+        </span>
+      </div>
+      <p class="note">iPhone için App Store'da. Android sürümü test aşamasında.</p>
+    </div>
+    <div class="phones" aria-label="Uygulama ekran görüntüleri">
+      <figure class="phone p1" style="margin:0"><img src="assets/shot-home.jpg" alt="Ekstra ana sayfa: aylık mesai kazancı ve takvim" width="540" height="960"></figure>
+      <figure class="phone p2" style="margin:0"><img src="assets/shot-reports.jpg" alt="Ekstra raporlar: aylık özet, bordro kontrolü ve PDF, Excel, CSV dışa aktarma" width="540" height="960" loading="lazy"></figure>
+    </div>
+  </div>
+</div>
+
+<section id="ozellikler">
+  <div class="wrap">
+    <p class="kicker">Özellikler</p>
+    <h2>Mesaini takip etmek için gereken her şey</h2>
+    <div class="grid">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><h3>Saniyeler içinde kayıt</h3><p>Hızlı ekle kutucukları, ayrıntılı form ya da canlı mesai sayacıyla kaydını tut.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Tahmini kazanç</h3><p>Saatlik ücretin ve mesai katsayına göre aylık ve yıllık kazancını anında gör.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3>Takvim ve vardiyalar</h3><p>Mesai günlerini takvimde gör; vardiya, izin ve rapor günlerini işaretle.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Raporlar</h3><p>Aylık ve yıllık özetler, önceki aya göre karşılaştırma ve bordro kontrolü.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 14h8M8 18h5"/></svg></div><h3>PDF, Excel, CSV</h3><p>Raporunu dosya olarak al, paylaş ya da sakla. JSON yedeğiyle yeni telefona taşı.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Cihazında, şifreli</h3><p>Hesap açman gerekmez. Mesai ve maaş kayıtların yalnızca cihazında şifreli saklanır.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <p class="kicker" style="color:#8C8C8C">Gizlilik</p>
+        <h2>Kayıtların sana ait.</h2>
+        <p>Ekstra'nın mesai kayıtlarını alan bir sunucusu yok. Hesap, giriş ya da bulut senkronizasyonu gerekmez.</p>
+        <p>Hesaplanan tutarlar tahminidir; resmî bordronun yerine geçmez.</p>
+      </div>
+      <ul>
+        <li><span class="dot" style="background:var(--orange)"></span>Mesai ve maaş verileri reklam için kullanılmaz.</li>
+        <li><span class="dot" style="background:#fff"></span>Ana ekran widget'ı ve hatırlatıcılar cihazında çalışır.</li>
+        <li><span class="dot" style="background:var(--green)"></span>Türkçe ve İngilizce arayüz, açık ve koyu tema.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="planlar">
+  <div class="wrap">
+    <p class="kicker">Planlar</p>
+    <h2>Tüm özellikler ücretsiz</h2>
+    <div class="plans">
+      <div class="card plan">
+        <span class="pill">ÜCRETSİZ</span>
+        <h3>Ekstra</h3>
+        <ul>
+          <li>Bütün özellikler, sınırsız kayıt</li>
+          <li>İlk 72 saat tamamen reklamsız</li>
+          <li>Sonrasında, yeni kayıt kaydettikten sonra seyrek tam ekran reklam</li>
+        </ul>
+      </div>
+      <div class="card plan pro">
+        <span class="pill">PRO</span>
+        <h3>Ekstra Pro</h3>
+        <ul>
+          <li>Aylık, otomatik yenilenen abonelik</li>
+          <li>Reklamları tamamen kaldırır</li>
+          <li>Güncel fiyat uygulama içinde ve App Store'da gösterilir</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="destek">
+  <div class="wrap">
+    <div class="two">
+      <div class="card">
+        <p class="kicker">Destek</p>
+        <h3 style="font-size:22px;margin-top:0">Bir sorun mu var?</h3>
+        <p>Soru, öneri ve hata bildirimleri için bize e-posta gönder. Genellikle birkaç iş günü içinde yanıt veririz.</p>
+        <a class="mail" href="mailto:adalstudioo@gmail.com">adalstudioo@gmail.com</a>
+      </div>
+      <div class="card">
+        <p class="kicker">Belgeler</p>
+        <h3 style="font-size:22px;margin-top:0">Gizlilik ve koşullar</h3>
+        <ul class="links">
+          <li><a href="ekstra-privacy/">Gizlilik Politikası</a></li>
+          <li><a href="ekstra-privacy/kosullar/">Kullanım Koşulları</a></li>
+          <li lang="en"><a href="ekstra-privacy/en/" hreflang="en">Privacy Policy (English)</a></li>
+          <li lang="en"><a href="ekstra-privacy/en/terms/" hreflang="en">Terms of Use (English)</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="in-english" lang="en">
+  <div class="wrap">
+    <div class="card">
+      <p class="kicker">In English</p>
+      <h3 style="font-size:22px;margin-top:0">Ekstra - Overtime Tracker</h3>
+      <p>Ekstra is a personal overtime tracker by Adal Studio. Log extra hours in seconds and estimate what they are worth from your own hourly rate and multiplier. Monthly and yearly reports export to PDF, Excel and CSV. No account is needed and your records stay encrypted on your device. Available on the App Store for iPhone; the Android version is coming soon to Google Play. Support: <a href="mailto:adalstudioo@gmail.com">adalstudioo@gmail.com</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Adal Studio. Hesaplanan kazançlar tahminidir, resmî bordro yerine geçmez.</p>
+    <p>Apple ve Apple logosu, Apple Inc.'in ticari markalarıdır. App Store, Apple Inc.'in hizmet markasıdır. Google Play, Google LLC'nin ticari markasıdır.</p>
+  </div>
+</footer>
+</body>
+</html>
